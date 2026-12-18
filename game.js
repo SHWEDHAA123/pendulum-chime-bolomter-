@@ -131,3 +131,14 @@ function draw(){
  ctx.fillStyle='#e8dcc0';ctx.font='12px Georgia';ctx.textAlign='center';ctx.fillText('Reading',760,y0-8);
  {const hn=raw-a>=HOT;ctx.fillStyle=hn?'#ffb347':'#8a7a60';ctx.font='bold 15px Georgia';ctx.fillText(hn?'HOT!':'cold',760,y0-26);ctx.font='12px Georgia'}ctx.fillStyle='#8fd0ff';ctx.fillText('baseline',760,y0+h+16);
  ctx.fillStyle='#e8dcc0';ctx.fillText(a>.05?'expanding ▲':a<-.05?'contracting ▼':'steady',760,y0+h+32);
+ // HUD
+ ctx.fillStyle='rgba(20,12,6,.85)';ctx.fillRect(0,0,W,50);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.font='bold 16px Georgia';ctx.fillText(L.title,14,22);
+ const mapped=s.src.filter(q=>q.m).length;ctx.font='14px Georgia';ctx.fillText('Heat sources mapped: '+mapped+' / '+L.n,14,42);
+ const bl=s.w.filter(w=>w.p>=1).length;ctx.textAlign='right';ctx.fillText(L.wt?'Weights down: '+bl+' / '+L.lose+' (blocked = lost)':'No cuckoo weights in this level',786,22);ctx.fillText(L.pings<99?'Pings left: '+(L.pings-s.id):'Pings: '+s.id,786,42);
+ let hint=s.msgT>0?s.msg:'';
+ if(!hint&&s.lv===0&&s.status==='play'){const hl=s.lines.filter(o=>o.hot),live=raw-a>=HOT;
+  if(!hl.length)hint=live?'HOT! Click now (or press Ping).':'Step 1: Move the mouse around the dark room until the gauge says HOT.';
+  else if(hl.every(o=>Math.abs(o.x-s.rx)<50))hint='Step 2: Slide the rig left or right (A/D or buttons), then find HOT again.';
+  else hint=live?'HOT! Ping now so the two lines cross.':'Step 3: Aim at the same heat spot again until HOT, then ping.'}
+ if(hint){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(60,56,640,26);ctx.fillStyle='#ffe8b0';ctx.textAlign='center';ctx.font='14px Georgia';ctx.fillText(hint,380,74)}
+ if(s.flash>0&&s.status==='play'){ctx.fillStyle='rgba(220,40,40,'+Math.min(.3,s.flash)+')';ctx.fillRect(0,50,W,H-50)}
