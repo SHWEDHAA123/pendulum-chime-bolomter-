@@ -108,3 +108,17 @@ function draw(){
  for(const q of s.ghosts){ctx.strokeStyle='#e04a3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(q.x-9,q.y-9);ctx.lineTo(q.x+9,q.y+9);ctx.moveTo(q.x+9,q.y-9);ctx.lineTo(q.x-9,q.y+9);ctx.stroke()}
  // rail
  ctx.fillStyle='#4a3522';ctx.fillRect(30,RY+14,700,10);
+ // weights
+ for(const w of s.w){
+  const y=100+w.p*410,bl=w.p>=1;
+  ctx.strokeStyle='#8a6a40';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(w.x,60);ctx.lineTo(w.x,y-24);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=bl?'#6b2a1a':'#a08040';ctx.strokeStyle=bl?'#ff6a4a':'#e8c880';ctx.lineWidth=3;
+  ctx.beginPath();ctx.ellipse(w.x,y,17,24,0,0,TAU);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(w.x-8,y-8);ctx.lineTo(w.x+8,y+8);ctx.moveTo(w.x+8,y-8);ctx.lineTo(w.x-8,y+8);ctx.stroke();
+ }
+ // rig + pendulum
+ ctx.fillStyle='#c9a24a';ctx.fillRect(s.rx-20,RY-4,40,18);
+ const sw=sway(s.t),bx=s.rx+Math.sin(sw*2)*34,by=RY-4-Math.cos(sw*2)*34+8;
+ ctx.strokeStyle='#e8d8a8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.rx,RY-4);ctx.lineTo(bx,by);ctx.stroke();
+ ctx.fillStyle=s.ring>0?'#fff':'#e8b84a';ctx.beginPath();ctx.arc(bx,by,s.ring>0?9:7,0,TAU);ctx.fill();
+ ctx.strokeStyle='#ffdd88';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(s.rx,RY-8);ctx.lineTo(s.rx+Math.cos(th)*36,RY-8+Math.sin(th)*36);ctx.stroke();
