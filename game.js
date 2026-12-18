@@ -164,3 +164,12 @@ addEventListener('keydown',e=>{
  if(k==='enter'||k===' '){e.preventDefault();if(s.status!=='play')advance();else if(!e.repeat)ping()}
 });
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=0;if(k==='d'||k==='arrowright')keys.r=0});
+function pt(e){const r=cv.getBoundingClientRect();s.px=(e.clientX-r.left)*W/r.width;s.py=(e.clientY-r.top)*H/r.height}
+cv.addEventListener('pointermove',pt);
+cv.addEventListener('pointerdown',e=>{touched=true;pt(e);if(s.status!=='play')advance()});
+cv.addEventListener('pointerup',e=>{pt(e);if(s.status==='play')ping()});
+function hold(id,key){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{touched=true;keys[key]=1;b.setPointerCapture(e.pointerId)});const up=()=>{keys[key]=0};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)}
+hold('bl','l');hold('br','r');
+document.getElementById('bp').addEventListener('click',()=>{touched=true;ping()});
+document.getElementById('bs').addEventListener('click',()=>{touched=true;setMute(!muted)});
+document.getElementById('rs').addEventListener('click',()=>{touched=true;init(s.lv)});
