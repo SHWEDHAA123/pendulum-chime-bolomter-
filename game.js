@@ -34,3 +34,16 @@ function init(lv){
  const w=[];for(let i=0;i<L.wt;i++)w.push({x:L.wt>1?110+i*(580/(L.wt-1)):400,p:0,b:(1/L.tt)*(.75+Math.random()*.5),f:.8+Math.random()*1.2,ph:Math.random()*TAU});
  s={lv,L,src,w,rx:400,px:400,py:200,t:0,lines:[],ghosts:[],status:'play',msg:'Move the mouse. When the gauge says HOT, click to ping. Then move the rig and ping again.',msgT:7,flash:0,ring:0,prevSw:0,id:0};
 }
+function aimTh(){
+ const dx=s.px-s.rx,dy=Math.min(s.py-RY,-8);
+ return Math.max(-Math.PI+.12,Math.min(-.12,Math.atan2(dy,dx)));
+}
+function netAt(rx,th){
+ let best=0;const dx=Math.cos(th),dy=Math.sin(th);
+ for(const q of s.src){
+  const vx=q.x-rx,vy=q.y-RY,al=vx*dx+vy*dy;if(al<30)continue;
+  const perp=Math.abs(vx*dy-vy*dx),c=Math.max(0,1-perp/BW);best=Math.max(best,q.k*c);
+ }
+ return best;
+}
+function say(m,t){s.msg=m;s.msgT=t||3}
