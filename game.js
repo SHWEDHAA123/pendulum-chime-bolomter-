@@ -90,3 +90,14 @@ function step(dt){
  }
  if(blocked>=s.L.lose){s.status='lost';s.why='Cuckoo weights blocked the route before every heat source was mapped.';sfx.lose()}
 }
+function draw(){
+ const L=s.L;
+ ctx.fillStyle='#0c0907';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(90,60,30,.35)';ctx.lineWidth=6;
+ for(let x=0;x<W;x+=100){ctx.beginPath();ctx.moveTo(x,56);ctx.lineTo(x+40,520);ctx.stroke()}
+ ctx.strokeStyle='rgba(90,60,30,.5)';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(0,300);ctx.lineTo(720,260);ctx.stroke();
+ // beam
+ const th=aimTh()+sway(s.t);
+ ctx.save();ctx.translate(s.rx,RY);ctx.rotate(th);
+ const g=ctx.createLinearGradient(0,0,620,0);g.addColorStop(0,'rgba(255,200,120,.22)');g.addColorStop(1,'rgba(255,200,120,0)');
+ ctx.fillStyle=g;ctx.fillRect(0,-BW,620,BW*2);ctx.strokeStyle='rgba(255,220,160,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(620,0);ctx.stroke();ctx.restore();
