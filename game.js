@@ -47,3 +47,28 @@ function netAt(rx,th){
  return best;
 }
 function say(m,t){s.msg=m;s.msgT=t||3}
+function ping(){
+ if(s.status!=='play')return;
+ touched=true;
+ const th=aimTh()+sway(s.t),net=netAt(s.rx,th),hot=net>=HOT;
+ const ln={id:s.id++,x:s.rx,y:RY,th,hot,pairs:new Set()};
+ sfx.ping();
+ if(s.lines.length>14)s.lines.shift();
+ s.lines.push(ln);
+ if(!hot){say('Cold line: no heat on that beam.',2);if(s.id>=s.L.pings){s.status='lost';s.why='Out of pings before every heat source was mapped.';sfx.lose()}return}
+ for(const o of s.lines){
+  if(o===ln||!o.hot||o.pairs.has(ln.id))continue;
+  if(Math.abs(o.x-ln.x)<50){continue}
+  const d=Math.abs(Math.sin(o.th-ln.th));if(d<Math.sin(.5)){say('Hot beams too parallel. Move the rig further and ping again.',3);continue}
+  const c1=Math.cos(o.th),s1=Math.sin(o.th),c2=Math.cos(ln.th),s2=Math.sin(ln.th),den=c1*s2-s1*c2;
+  const t1=((ln.x-o.x)*s2-(ln.y-o.y)*c2)/den,t2=((ln.x-o.x)*s1-(ln.y-o.y)*c1)/den;
+  if(t1<0||t2<0)continue;
+  o.pairs.add(ln.id);ln.pairs.add(o.id);
+  const ix=o.x+c1*t1,iy=o.y+s1*t1;
+  let near=null,nd=100;for(const q of s.src){const dd=Math.hypot(q.x-ix,q.y-iy);if(dd<nd){nd=dd;near=q}}
+  if(near){if(!near.m){near.m=true;sfx.map();say('Heat source mapped.',2.5)}}
+  else{s.ghosts.push({x:ix,y:iy,t:2.5});for(const w of s.w)if(w.p<1)w.p=Math.min(.999,w.p+.06);s.flash=.4;sfx.ghost();say('Ghost crossing: no source there. Weights dropped.',3)}
+ }
+ if(s.src.every(q=>q.m)){s.status=s.lv===LV.length-1?'won':'clear';sfx.win()}
+ else if(s.id>=s.L.pings){s.status='lost';s.why='Out of pings before every heat source was mapped.';sfx.lose()}
+}
