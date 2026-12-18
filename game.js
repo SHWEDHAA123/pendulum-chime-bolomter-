@@ -156,3 +156,11 @@ function draw(){
 }
 function advance(){if(s.status==='intro'){seenIntro=true;s.status='play';return}if(s.status==='lost')init(s.lv);else if(s.status==='clear')init(s.lv+1);else if(s.status==='won')init(0)}
 function setMute(m){muted=m;document.getElementById('bs').textContent='Sound: '+(m?'off':'on')}
+addEventListener('keydown',e=>{
+ touched=true;const k=e.key.toLowerCase();
+ if(k==='a'||k==='arrowleft'){keys.l=1;e.preventDefault()}
+ if(k==='d'||k==='arrowright'){keys.r=1;e.preventDefault()}
+ if(k==='r')init(s.lv);if(k==='m')setMute(!muted);
+ if(k==='enter'||k===' '){e.preventDefault();if(s.status!=='play')advance();else if(!e.repeat)ping()}
+});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=0;if(k==='d'||k==='arrowright')keys.r=0});
