@@ -72,3 +72,21 @@ function ping(){
  if(s.src.every(q=>q.m)){s.status=s.lv===LV.length-1?'won':'clear';sfx.win()}
  else if(s.id>=s.L.pings){s.status='lost';s.why='Out of pings before every heat source was mapped.';sfx.lose()}
 }
+function step(dt){
+ if(s.status!=='play')return;
+ s.t+=dt;if(s.msgT>0)s.msgT-=dt;if(s.flash>0)s.flash-=dt;if(s.ring>0)s.ring-=dt;
+ const mv=(keys.r-keys.l)*230*dt;
+ if(mv){let nx=Math.max(RMIN,Math.min(RMAX,s.rx+mv));
+  for(const w of s.w)if(w.p>=1){if(s.rx<=w.x-22&&nx>w.x-22)nx=w.x-22;else if(s.rx>=w.x+22&&nx<w.x+22)nx=w.x+22}
+  s.rx=nx}
+ const sw=sway(s.t);if(s.prevSw*sw<0){s.ring=.4;sfx.chime()}s.prevSw=sw;
+ for(const g of s.ghosts)g.t-=dt;s.ghosts=s.ghosts.filter(g=>g.t>0);
+ let blocked=0;
+ for(const w of s.w){
+  if(w.p<1){w.p+=w.b*(1+.5*Math.sin(s.t*w.f+w.ph))*dt;
+   if(w.p>=1){w.p=1;sfx.thud();if(Math.abs(s.rx-w.x)<22)s.rx=s.rx<w.x?w.x-22:w.x+22}}
+  if(w.p>.8&&w.p<1&&Math.abs(s.rx-w.x)<45)say('A weight is dropping here. Move the rig!',1);
+  if(w.p>=1)blocked++;
+ }
+ if(blocked>=s.L.lose){s.status='lost';s.why='Cuckoo weights blocked the route before every heat source was mapped.';sfx.lose()}
+}
