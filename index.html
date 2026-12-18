@@ -9,6 +9,10 @@
 <body>
 <h1>Pendulum-Chime Bolometer</h1>
 <canvas id="c" width="800" height="600"></canvas>
+<div class="bar">
+  <button id="bl">◀ Rig</button><button id="br">Rig ▶</button><button id="bp">Ping</button><button id="bs">Sound: on</button><button id="rs">Restart</button>
+</div>
+<p>Move the mouse (or drag on touch) to aim the sensor. The reading gauge on the right includes the room’s temperature swing, shown as the dashed baseline, so the real heat is reading minus baseline. The gauge says HOT! when there is real heat on the beam, so ping then (click, release, or Space). Ping a source from two rig positions at least 50 px apart and the beams cross on it. Crossing beams that miss a source drop every weight. Keys: A/D or ←/→ move the rig, R restarts, M mutes.</p>
 <script src="game.js"></script>
 </body>
 </html>
