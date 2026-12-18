@@ -23,3 +23,14 @@ const sfx={
  win:()=>{[523,659,784,1046,1318].forEach((f,i)=>tone(f,.4,'sine',.09,i*.12))},
  lose:()=>{[330,262,196,147].forEach((f,i)=>tone(f,.45,'sawtooth',.07,i*.18))}
 };
+const sway=t=>s.L.amp*Math.sin(TAU*t/2.2);
+const amb=t=>s.L.aA*Math.sin(TAU*t/s.L.aP);
+function init(lv){
+ const L=LV[lv],src=[];
+ let tries=0;while(src.length<L.n){tries++;
+  const p={x:90+Math.random()*590,y:130+Math.random()*310,k:.85+Math.random()*.15,m:false};
+  if(src.every(o=>Math.hypot(o.x-p.x,o.y-p.y)>(tries>400?90:150)))src.push(p);
+ }
+ const w=[];for(let i=0;i<L.wt;i++)w.push({x:L.wt>1?110+i*(580/(L.wt-1)):400,p:0,b:(1/L.tt)*(.75+Math.random()*.5),f:.8+Math.random()*1.2,ph:Math.random()*TAU});
+ s={lv,L,src,w,rx:400,px:400,py:200,t:0,lines:[],ghosts:[],status:'play',msg:'Move the mouse. When the gauge says HOT, click to ping. Then move the rig and ping again.',msgT:7,flash:0,ring:0,prevSw:0,id:0};
+}
