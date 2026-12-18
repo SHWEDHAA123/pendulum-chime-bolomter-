@@ -7,3 +7,19 @@ const LV=[
  {n:6,wt:6,lose:4,tt:85,amp:.14,aA:.35,aP:6,pings:99,title:'Level 4: Crowded attic'},
  {n:7,wt:6,lose:4,tt:75,amp:.18,aA:.4,aP:5,pings:99,title:'Level 5: The final chamber'}
 ];
+let s,keys={l:0,r:0},touched=false,muted=false,AC=null,seenIntro=false;
+function tone(f,d,type,v,when){
+ if(muted||!touched)return;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}
+}
+const sfx={
+ chime:()=>tone(1320,.5,'sine',.03),
+ ping:()=>tone(520,.18,'triangle',.08),
+ map:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.35,'sine',.08,i*.09))},
+ ghost:()=>{tone(150,.35,'sawtooth',.06);tone(110,.35,'sawtooth',.06,.1)},
+ thud:()=>tone(70,.4,'square',.1),
+ win:()=>{[523,659,784,1046,1318].forEach((f,i)=>tone(f,.4,'sine',.09,i*.12))},
+ lose:()=>{[330,262,196,147].forEach((f,i)=>tone(f,.45,'sawtooth',.07,i*.18))}
+};
