@@ -122,3 +122,12 @@ function draw(){
  ctx.strokeStyle='#e8d8a8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.rx,RY-4);ctx.lineTo(bx,by);ctx.stroke();
  ctx.fillStyle=s.ring>0?'#fff':'#e8b84a';ctx.beginPath();ctx.arc(bx,by,s.ring>0?9:7,0,TAU);ctx.fill();
  ctx.strokeStyle='#ffdd88';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(s.rx,RY-8);ctx.lineTo(s.rx+Math.cos(th)*36,RY-8+Math.sin(th)*36);ctx.stroke();
+ // gauge
+ const a=amb(s.t),raw=netAt(s.rx,th)+a,y0=120,h=300,gy=v=>y0+h*(1-(v+.4)/1.8);
+ ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(742,y0,36,h);
+ ctx.fillStyle='#d9822b';const top=gy(Math.max(-.4,Math.min(1.4,raw)));ctx.fillRect(742,top,36,y0+h-top);
+ ctx.strokeStyle='#8fd0ff';ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.beginPath();ctx.moveTo(732,gy(a));ctx.lineTo(788,gy(a));ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle='#e8dcc0';ctx.lineWidth=1;ctx.strokeRect(742,y0,36,h);
+ ctx.fillStyle='#e8dcc0';ctx.font='12px Georgia';ctx.textAlign='center';ctx.fillText('Reading',760,y0-8);
+ {const hn=raw-a>=HOT;ctx.fillStyle=hn?'#ffb347':'#8a7a60';ctx.font='bold 15px Georgia';ctx.fillText(hn?'HOT!':'cold',760,y0-26);ctx.font='12px Georgia'}ctx.fillStyle='#8fd0ff';ctx.fillText('baseline',760,y0+h+16);
+ ctx.fillStyle='#e8dcc0';ctx.fillText(a>.05?'expanding ▲':a<-.05?'contracting ▼':'steady',760,y0+h+32);
