@@ -142,3 +142,17 @@ function draw(){
   else hint=live?'HOT! Ping now so the two lines cross.':'Step 3: Aim at the same heat spot again until HOT, then ping.'}
  if(hint){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(60,56,640,26);ctx.fillStyle='#ffe8b0';ctx.textAlign='center';ctx.font='14px Georgia';ctx.fillText(hint,380,74)}
  if(s.flash>0&&s.status==='play'){ctx.fillStyle='rgba(220,40,40,'+Math.min(.3,s.flash)+')';ctx.fillRect(0,50,W,H-50)}
+ if(s.status==='intro'){
+  ctx.fillStyle='rgba(10,6,3,.92)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd36b';ctx.textAlign='center';ctx.font='bold 30px Georgia';ctx.fillText('How to play',400,110);
+  ctx.fillStyle='#fff';ctx.font='17px Georgia';
+  ['Goal: find the hidden heat sources in the dark room.','1. Move the mouse. The sensor beam follows it.','2. Watch the gauge on the right. HOT! means a heat source is on the beam.','3. Click to ping. A line stays on the screen.','4. Slide the rig (A/D or buttons) and ping the same source from a new spot.','5. Where two orange lines cross, the heat source appears!'].forEach((t,i)=>ctx.fillText(t,400,170+i*38));
+  ctx.fillStyle='#ffd36b';ctx.font='bold 18px Georgia';ctx.fillText('Tap or press Enter to start',400,440);
+ }else if(s.status!=='play'){
+  ctx.fillStyle='rgba(10,6,3,.8)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.textAlign='center';
+  ctx.font='bold 34px Georgia';ctx.fillText({lost:'The route is blocked',clear:'Level complete',won:'Every heat source mapped!'}[s.status],400,260);
+  ctx.font='16px Georgia';ctx.fillText(s.status==='lost'?s.why:s.status==='clear'?'The next level has more heat sources, faster weights and a bigger temperature swing.':'You finished all 5 levels.',400,300);
+  ctx.fillStyle='#ffd36b';ctx.font='bold 18px Georgia';ctx.fillText(s.status==='lost'?'Tap or press Enter to retry':s.status==='clear'?'Tap or press Enter for the next level':'Tap or press Enter to play again',400,350);
+ }
+}
+function advance(){if(s.status==='intro'){seenIntro=true;s.status='play';return}if(s.status==='lost')init(s.lv);else if(s.status==='clear')init(s.lv+1);else if(s.status==='won')init(0)}
+function setMute(m){muted=m;document.getElementById('bs').textContent='Sound: '+(m?'off':'on')}
