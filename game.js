@@ -173,3 +173,6 @@ hold('bl','l');hold('br','r');
 document.getElementById('bp').addEventListener('click',()=>{touched=true;ping()});
 document.getElementById('bs').addEventListener('click',()=>{touched=true;setMute(!muted)});
 document.getElementById('rs').addEventListener('click',()=>{touched=true;init(s.lv)});
+let prev=performance.now();
+function loop(t){const dt=Math.min(.05,(t-prev)/1000);prev=t;step(dt);draw();requestAnimationFrame(loop)}
+init(0);requestAnimationFrame(loop);
